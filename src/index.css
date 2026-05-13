@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F5F0E8;
+  --color-navy: #1B2A4A;
+  --color-navy-light: #263a63;
+  --color-navy-dark: #111d33;
+  --color-amber: #B45309;
+  --color-amber-light: #FEF3C7;
+  --color-student-bg: #FFFFFF;
+  --color-border: #D6CDBF;
+  --color-text-muted: #6B6458;
+  --color-score-good: #166534;
+  --color-score-ok: #92400E;
+  --color-score-low: #991B1B;
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  font-family: var(--font-sans);
+  color: var(--color-navy);
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+/* Serif class for examiner messages */
+.font-examiner {
+  font-family: var(--font-serif);
+}
+
+/* Blinking cursor animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+  color: #9CA3AF;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Slide-down animation for collapsible */
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 1000px; }
+}
+.slide-down {
+  animation: slideDown 0.4s ease-out forwards;
+  overflow: hidden;
+}
+
+/* Score bar animation */
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: var(--target-width); }
+}
+.score-bar {
+  animation: fillBar 0.8s ease-out forwards;
+  animation-delay: 0.2s;
+  width: 0%;
+}
+
+/* Card hover effect */
+.case-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.case-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(27, 42, 74, 0.12);
+}
+
+/* Pulse dot */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.pulse-dot {
+  animation: pulse 1.5s ease-in-out infinite;
+}
