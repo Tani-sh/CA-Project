@@ -67,32 +67,29 @@ export async function sendMessage({
     { role: 'user', content: taggedMessage },
   ];
 
-  const response = await fetch(\`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=\${apiKey}\`, {
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-allow-browser': 'true',
     },
     body: JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: buildSystemPrompt(selectedCase.text) }]
-      },
-      contents: updatedHistory.map(msg => ({
-        role: msg.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: msg.content }]
-      })),
-      generationConfig: {
-        maxOutputTokens: 1200,
-      }
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1200,
+      system: buildSystemPrompt(selectedCase.text),
+      messages: updatedHistory,
     }),
   });
 
   if (!response.ok) {
     const err = await response.json().catch(() => ({}));
-    throw new Error(err?.error?.message || \`API error: \${response.status}\`);
+    throw new Error(err?.error?.message || `API error: ${response.status}`);
   }
 
   const data = await response.json();
-  const assistantText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  const assistantText = data.content[0].text;
 
   // After round 5 (non-hint), attempt JSON parse for score report
   if (currentRound === 5 && !isStuckHint) {

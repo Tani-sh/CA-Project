@@ -84,7 +84,7 @@ export default function HomeView({ cases, apiKey, onSaveApiKey, onStartViva }) {
             <p className="text-xs text-[#6B6458]">IBS Examiner — Paper 6</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[#6B6458] hidden sm:inline">Gemini-powered · ICAI rubric</span>
+            <span className="text-xs text-[#6B6458] hidden sm:inline">Claude-powered · ICAI rubric</span>
             <span className="inline-flex items-center gap-1.5 bg-[#1B2A4A] text-white text-xs font-medium px-3 py-1 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400 pulse-dot inline-block"></span>
               CA Final 2024 Scheme
@@ -130,7 +130,7 @@ export default function HomeView({ cases, apiKey, onSaveApiKey, onStartViva }) {
               <svg className="w-4 h-4 text-[#1B2A4A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
               </svg>
-              <h3 className="text-sm font-semibold text-[#1B2A4A]">Gemini API Key</h3>
+              <h3 className="text-sm font-semibold text-[#1B2A4A]">Anthropic API Key</h3>
             </div>
             {!keyEditing && apiKey && (
               <button
@@ -149,7 +149,7 @@ export default function HomeView({ cases, apiKey, onSaveApiKey, onStartViva }) {
                 value={localKey}
                 onChange={(e) => setLocalKey(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSaveKey()}
-                placeholder="AIza..."
+                placeholder="sk-ant-..."
                 className="flex-1 text-sm border border-[#D6CDBF] rounded-lg px-3 py-2 bg-[#F5F0E8] text-[#1B2A4A] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]/20 font-mono"
               />
               <button
@@ -168,7 +168,7 @@ export default function HomeView({ cases, apiKey, onSaveApiKey, onStartViva }) {
             </div>
           )}
           <p className="mt-2 text-xs text-[#6B6458]">
-            Key is stored locally in your browser only. Never sent to any server other than Google's Gemini API.
+            Key is stored locally in your browser only. Never sent to any server other than Anthropic.
           </p>
         </div>
 

@@ -2,7 +2,7 @@
 
 **Practice CA Final Paper 6 (Integrated Business Solutions) with an AI examiner.**
 
-[![Built with Gemini](https://img.shields.io/badge/AI-Gemini%201.5%20Flash-blue)](https://aistudio.google.com/)
+[![Built with Claude](https://img.shields.io/badge/AI-Claude%20Sonnet-orange)](https://anthropic.com)
 [![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-blue)](https://vitejs.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind%20CSS-38bdf8)](https://tailwindcss.com)
 
@@ -44,7 +44,7 @@ CA Viva is an AI-powered exam practice tool for CA Final students. It simulates 
 
 ### Prerequisites
 - Node.js 18+
-- An [Gemini API key](https://aistudio.google.com/) (Gemini 1.5 Flash)
+- An [Anthropic API key](https://console.anthropic.com) (Claude Sonnet)
 
 ### Run locally
 
@@ -55,9 +55,9 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`, enter your Gemini API key in the app, and start your viva.
+Open `http://localhost:5173`, enter your Anthropic API key in the app, and start your viva.
 
-> **Note:** Your API key is stored only in your browser's `localStorage`. It is never sent to any server other than Google's Gemini API.
+> **Note:** Your API key is stored only in your browser's `localStorage`. It is never sent to any server other than Anthropic's API.
 
 ---
 
@@ -83,6 +83,6 @@ Open `http://localhost:5173`, enter your Gemini API key in the app, and start yo
 
 - **Frontend:** React 18 + Vite
 - **Styling:** Tailwind CSS v4
-- **AI:** Gemini API (Gemini 1.5 Flash)
+- **AI:** Anthropic API (Claude Sonnet)
 - **Fonts:** Inter (sans-serif) + Lora (serif for examiner tone)
 - **No backend required** — API key is managed client-side
